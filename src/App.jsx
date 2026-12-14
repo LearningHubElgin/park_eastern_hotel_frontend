@@ -1,0 +1,169 @@
+import React, { useState, useEffect } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import ExperiencesSection from './components/ExperiencesSection';
+import HotelIntroduction from './components/HotelIntroduction';
+import Accommodations from './components/Accommodations';
+import DiningSection from './components/DiningSection';
+import CityAttractionsSection from './components/CityAttractionsSection';
+import HospitalitySection from './components/HospitalitySection';
+import FacilitiesSection from './components/FacilitiesSection';
+import PhotographyArchive from './components/PhotographyArchive';
+import LocationContact from './components/LocationContact';
+import Footer from './components/Footer';
+import BookingModal from './components/BookingModal';
+import TableReservationModal from './components/TableReservationModal';
+import CancellationPolicyPage from './components/CancellationPolicyPage';
+import { MessageSquare } from 'lucide-react';
+import { hotelInfo } from './data/hotelData';
+
+export default function App() {
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [bookingInitialData, setBookingInitialData] = useState({});
+  const [tableModalOpen, setTableModalOpen] = useState(false);
+  const [tableInitialVenue, setTableInitialVenue] = useState('Park Sky Lounge');
+  const [activePage, setActivePage] = useState(() =>
+    window.location.hash === '#cancellation-policy' ? 'cancellation-policy' : 'home'
+  );
+
+  useEffect(() => {
+    const syncRouteFromLocation = () => {
+      if (window.location.hash === '#cancellation-policy') {
+        setActivePage('cancellation-policy');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setActivePage('home');
+      }
+    };
+    window.addEventListener('hashchange', syncRouteFromLocation);
+    window.addEventListener('popstate', syncRouteFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncRouteFromLocation);
+      window.removeEventListener('popstate', syncRouteFromLocation);
+    };
+  }, []);
+
+  const handleOpenCancellationPolicy = () => {
+    setActivePage('cancellation-policy');
+    if (window.location.hash !== '#cancellation-policy') {
+      window.history.pushState(null, '', '#cancellation-policy');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateHome = (targetHash = '') => {
+    setActivePage('home');
+    if (targetHash) {
+      window.history.pushState(null, '', targetHash);
+      setTimeout(() => {
+        const el = document.querySelector(targetHash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 50);
+    } else {
+      window.history.pushState(null, '', window.location.pathname);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleOpenBooking = (initialData = {}) => {
+    setBookingInitialData(initialData);
+    setBookingModalOpen(true);
+  };
+
+  const handleOpenTableReservation = (venue = 'Park Sky Lounge') => {
+    setTableInitialVenue(venue);
+    setTableModalOpen(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF8F5] text-[#1C1F26] font-sans selection:bg-[#1B3B30] selection:text-white">
+      {/* 1. Clean, Elegant Header */}
+      <Navbar
+        onOpenBooking={handleOpenBooking}
+        onNavigateHome={handleNavigateHome}
+        activePage={activePage}
+      />
+
+      {activePage === 'cancellation-policy' ? (
+        <main>
+          <CancellationPolicyPage
+            onBackHome={() => handleNavigateHome('')}
+            onOpenBooking={handleOpenBooking}
+          />
+        </main>
+      ) : (
+        <main>
+          {/* 2. Hero: Natural Daylight Exterior & Integrated Booking Strip */}
+          <Hero onOpenBooking={handleOpenBooking} />
+
+          {/* 3. Signature Visitor Attractions & Experiences (The Wow Factor) */}
+          <ExperiencesSection
+            onOpenBooking={handleOpenBooking}
+            onOpenTableReservation={handleOpenTableReservation}
+          />
+
+          {/* 4. Welcome Experience: Architecture & First Impressions */}
+          <HotelIntroduction onOpenBooking={handleOpenBooking} />
+
+          {/* 5. Accommodations: Authentic Suites & Rooms */}
+          <Accommodations onOpenBooking={handleOpenBooking} />
+
+          {/* 6. Dining: Park Sky Lounge (Rooftop) & The Wave (Ground Floor) */}
+          <DiningSection onOpenTableReservation={handleOpenTableReservation} />
+
+          {/* 7. Gateway to Kolkata: Iconic City Attractions Guide */}
+          <CityAttractionsSection />
+
+          {/* 8. Hospitality: Front Office Concierge, Aarti Greeting & Room Staff */}
+          <HospitalitySection />
+
+          {/* 9. Facilities: Private Banquets, Live Rooftop Music & Atrium */}
+          <FacilitiesSection onOpenTableReservation={handleOpenTableReservation} />
+
+          {/* 10. Photographic Collection: Full 49-Photo Categorized Masonry */}
+          <PhotographyArchive />
+
+          {/* 11. Location & Concierge Inquiries */}
+          <LocationContact />
+        </main>
+      )}
+
+      {/* 12. Warm, Elegant Footer */}
+      <Footer
+        onOpenBooking={() => handleOpenBooking()}
+        onOpenTableReservation={() => handleOpenTableReservation()}
+        onOpenCancellationPolicy={handleOpenCancellationPolicy}
+        onNavigateHome={handleNavigateHome}
+      />
+
+      {/* Signature Taj Floating Gold Chat / Concierge Button */}
+      <a
+        href={`https://wa.me/${hotelInfo.whatsapp.replace('+', '')}?text=Hello%20Hotel%20Park%20Eastern,%20I%20would%20like%20to%20inquire%20about%20a%20stay.`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-[#B38E5D] hover:bg-[#9E7B4D] text-white rounded-full shadow-[0_10px_30px_rgba(179,142,93,0.45)] hover:scale-110 transition-all flex items-center justify-center border-2 border-white/30 group"
+        title="Chat with Hotel Concierge on WhatsApp"
+        aria-label="WhatsApp Concierge"
+      >
+        <MessageSquare className="w-5 h-5 fill-white" />
+        <span className="sr-only">Concierge Chat</span>
+      </a>
+
+      {/* Interactive Booking Modal */}
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
+        initialData={bookingInitialData}
+      />
+
+      {/* Interactive Table Reservation Modal */}
+      <TableReservationModal
+        isOpen={tableModalOpen}
+        onClose={() => setTableModalOpen(false)}
+        initialVenue={tableInitialVenue}
+      />
+    </div>
+  );
+}
