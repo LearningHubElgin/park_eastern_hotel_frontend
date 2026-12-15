@@ -1,0 +1,19 @@
+@"
+# Dependencies
+node_modules/
+
+# Production build (Vercel generates this automatically)
+dist/
+dist-ssr/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.production
+
+# Logs & Editor files
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
