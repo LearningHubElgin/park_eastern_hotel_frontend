@@ -5,7 +5,7 @@ export const hotelInfo = {
   address: "Park Eastern Avenue, Central City Enclave, Kolkata, West Bengal 700019",
   phone: "+91 99031 80800",
   altPhone: "+91 99031 80800",
-  email: "reservations@parkeasternhotel.com",
+  email: "parkeasternhotel@gmail.com",
   whatsapp: "+919903180800",
   checkIn: "2:00 PM",
   checkOut: "12:00 PM",

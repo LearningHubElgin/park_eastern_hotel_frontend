@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
 import TableReservationModal from './components/TableReservationModal';
 import CancellationPolicyPage from './components/CancellationPolicyPage';
+import LegalPolicyPage from './components/LegalPolicyPage';
 import RevealOnScroll from './components/RevealOnScroll';
 import { MessageSquare } from 'lucide-react';
 import { hotelInfo } from './data/hotelData';
@@ -23,17 +24,23 @@ export default function App() {
   const [bookingInitialData, setBookingInitialData] = useState({});
   const [tableModalOpen, setTableModalOpen] = useState(false);
   const [tableInitialVenue, setTableInitialVenue] = useState('Park Sky Lounge');
+  const getPageFromHash = (hash) => {
+    if (hash === '#cancellation-policy') return 'cancellation-policy';
+    if (hash === '#privacy-policy') return 'privacy-policy';
+    if (hash === '#terms-and-conditions') return 'terms-conditions';
+    return 'home';
+  };
+
   const [activePage, setActivePage] = useState(() =>
-    window.location.hash === '#cancellation-policy' ? 'cancellation-policy' : 'home'
+    getPageFromHash(window.location.hash)
   );
 
   useEffect(() => {
     const syncRouteFromLocation = () => {
-      if (window.location.hash === '#cancellation-policy') {
-        setActivePage('cancellation-policy');
+      const nextPage = getPageFromHash(window.location.hash);
+      setActivePage(nextPage);
+      if (nextPage !== 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setActivePage('home');
       }
     };
     window.addEventListener('hashchange', syncRouteFromLocation);
@@ -44,13 +51,17 @@ export default function App() {
     };
   }, []);
 
-  const handleOpenCancellationPolicy = () => {
-    setActivePage('cancellation-policy');
-    if (window.location.hash !== '#cancellation-policy') {
-      window.history.pushState(null, '', '#cancellation-policy');
+  const openPolicyPage = (page, hash) => {
+    setActivePage(page);
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleOpenCancellationPolicy = () => openPolicyPage('cancellation-policy', '#cancellation-policy');
+  const handleOpenPrivacyPolicy = () => openPolicyPage('privacy-policy', '#privacy-policy');
+  const handleOpenTermsConditions = () => openPolicyPage('terms-conditions', '#terms-and-conditions');
 
   const handleNavigateHome = (targetHash = '') => {
     setActivePage('home');
@@ -92,6 +103,19 @@ export default function App() {
           <CancellationPolicyPage
             onBackHome={() => handleNavigateHome('')}
             onOpenBooking={handleOpenBooking}
+            onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
+            onOpenTermsConditions={handleOpenTermsConditions}
+          />
+        </main>
+      ) : activePage === 'privacy-policy' || activePage === 'terms-conditions' ? (
+        <main>
+          <LegalPolicyPage
+            type={activePage === 'privacy-policy' ? 'privacy' : 'terms'}
+            onBackHome={() => handleNavigateHome('')}
+            onOpenBooking={handleOpenBooking}
+            onOpenCancellationPolicy={handleOpenCancellationPolicy}
+            onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
+            onOpenTermsConditions={handleOpenTermsConditions}
           />
         </main>
       ) : (
@@ -154,6 +178,8 @@ export default function App() {
         onOpenBooking={() => handleOpenBooking()}
         onOpenTableReservation={() => handleOpenTableReservation()}
         onOpenCancellationPolicy={handleOpenCancellationPolicy}
+        onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
+        onOpenTermsConditions={handleOpenTermsConditions}
         onNavigateHome={handleNavigateHome}
       />
 

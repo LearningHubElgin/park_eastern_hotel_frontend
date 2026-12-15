@@ -15,7 +15,12 @@ import {
 import { hotelInfo } from '../data/hotelData';
 import RevealOnScroll from './RevealOnScroll';
 
-export default function CancellationPolicyPage({ onBackHome, onOpenBooking }) {
+export default function CancellationPolicyPage({
+  onBackHome,
+  onOpenBooking,
+  onOpenPrivacyPolicy,
+  onOpenTermsConditions,
+}) {
   const policyTiers = [
     {
       window: 'Before 48 Hours',
@@ -80,6 +85,31 @@ export default function CancellationPolicyPage({ onBackHome, onOpenBooking }) {
           <p className="text-sm sm:text-base text-stone-300 font-light max-w-2xl leading-relaxed">
             Clear, transparent terms for room reservations at Park Eastern Hotel, Kolkata. All cancellation windows are calculated relative to our standard check-in time ({hotelInfo.checkIn}).
           </p>
+
+          {/* Policy Switcher Pills */}
+          <div className="flex flex-wrap items-center gap-2.5 mt-8">
+            <span className="px-4 py-2 rounded-full text-xs font-medium bg-[#B38E5D] text-white border border-[#B38E5D] shadow-sm">
+              Cancellation &amp; Refund Policy
+            </span>
+            {onOpenPrivacyPolicy && (
+              <button
+                type="button"
+                onClick={onOpenPrivacyPolicy}
+                className="px-4 py-2 rounded-full text-xs font-medium bg-white/10 text-stone-200 hover:bg-white/20 border border-white/15 transition-colors"
+              >
+                Privacy Policy
+              </button>
+            )}
+            {onOpenTermsConditions && (
+              <button
+                type="button"
+                onClick={onOpenTermsConditions}
+                className="px-4 py-2 rounded-full text-xs font-medium bg-white/10 text-stone-200 hover:bg-white/20 border border-white/15 transition-colors"
+              >
+                Terms &amp; Conditions
+              </button>
+            )}
+          </div>
         </div>
       </section>
 

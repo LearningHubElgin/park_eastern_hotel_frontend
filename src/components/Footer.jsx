@@ -7,6 +7,8 @@ export default function Footer({
   onOpenBooking,
   onOpenTableReservation,
   onOpenCancellationPolicy,
+  onOpenPrivacyPolicy,
+  onOpenTermsConditions,
   onNavigateHome,
 }) {
   const scrollToTop = () => {
@@ -77,6 +79,24 @@ export default function Footer({
                   Cancellation &amp; Refund Policy
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenPrivacyPolicy}
+                  className="text-[#DFB77C] hover:text-white transition-colors font-medium"
+                >
+                  Privacy Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenTermsConditions}
+                  className="text-[#DFB77C] hover:text-white transition-colors font-medium"
+                >
+                  Terms &amp; Conditions
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -131,6 +151,25 @@ export default function Footer({
               <span>Cancellation Policy</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenPrivacyPolicy}
+                className="py-2.5 px-3 rounded-none text-[10px] font-semibold uppercase tracking-[0.15em] text-stone-200 bg-white/5 hover:bg-white/10 border border-white/20 hover:border-[#DFB77C] hover:text-[#DFB77C] transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Privacy Policy</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
+              <button
+                type="button"
+                onClick={onOpenTermsConditions}
+                className="py-2.5 px-3 rounded-none text-[10px] font-semibold uppercase tracking-[0.15em] text-stone-200 bg-white/5 hover:bg-white/10 border border-white/20 hover:border-[#DFB77C] hover:text-[#DFB77C] transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Terms &amp; Conditions</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -145,6 +184,22 @@ export default function Footer({
               className="text-stone-300 hover:text-[#DFB77C] underline underline-offset-4 transition-colors"
             >
               Cancellation Policy
+            </button>
+            <span className="hidden sm:inline text-white/20">•</span>
+            <button
+              type="button"
+              onClick={onOpenPrivacyPolicy}
+              className="text-stone-300 hover:text-[#DFB77C] underline underline-offset-4 transition-colors"
+            >
+              Privacy Policy
+            </button>
+            <span className="hidden sm:inline text-white/20">•</span>
+            <button
+              type="button"
+              onClick={onOpenTermsConditions}
+              className="text-stone-300 hover:text-[#DFB77C] underline underline-offset-4 transition-colors"
+            >
+              Terms &amp; Conditions
             </button>
           </div>
 
